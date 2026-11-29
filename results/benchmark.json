@@ -6,7 +6,7 @@
       "questions": 32,
       "ran": 28,
       "crashed": 4,
-      "accuracy": "n/a",
+      "accuracy": "22/32",
       "avg_attempts": 1.0,
       "avg_seconds": 18.2
     },
@@ -16,7 +16,7 @@
       "questions": 32,
       "ran": 30,
       "crashed": 2,
-      "accuracy": "n/a",
+      "accuracy": "24/32",
       "avg_attempts": 1.16,
       "avg_seconds": 13.8
     },
@@ -26,7 +26,7 @@
       "questions": 32,
       "ran": 29,
       "crashed": 3,
-      "accuracy": "n/a",
+      "accuracy": "26/32",
       "avg_attempts": 1.0,
       "avg_seconds": 26.8
     },
@@ -36,7 +36,7 @@
       "questions": 32,
       "ran": 29,
       "crashed": 3,
-      "accuracy": "n/a",
+      "accuracy": "27/32",
       "avg_attempts": 1.19,
       "avg_seconds": 14.2
     }
@@ -50,7 +50,7 @@
       "sql": "SELECT COUNT(*) FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 37.6
     },
@@ -62,7 +62,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE userId = 42;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.3
     },
@@ -74,7 +74,7 @@
       "sql": "SELECT title\nFROM movies\nWHERE movieId = 318;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 5.4
     },
@@ -86,7 +86,7 @@
       "sql": "SELECT DISTINCT genres FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 7.6
     },
@@ -98,7 +98,7 @@
       "sql": "SELECT COUNT(DISTINCT userId) \nFROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.1
     },
@@ -110,7 +110,7 @@
       "sql": "SELECT MAX(rating) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.9
     },
@@ -122,7 +122,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = 'Comedy';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.7
     },
@@ -134,7 +134,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE rating = 5.0;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 9.5
     },
@@ -146,7 +146,7 @@
       "sql": "SELECT tmdbId\nFROM links\nWHERE movieId = 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 9.0
     },
@@ -158,7 +158,7 @@
       "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.8
     },
@@ -170,7 +170,7 @@
       "sql": "SELECT AVG(rating) AS average_rating\nFROM ratings\nWHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.8
     },
@@ -182,7 +182,7 @@
       "sql": "SELECT title\nFROM movies\nORDER BY (SELECT COUNT(*) FROM ratings WHERE movieId = movies.movieId) DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 188.1
     },
@@ -194,7 +194,7 @@
       "sql": "SELECT m.genres,\n       AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 22.0
     },
@@ -206,7 +206,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE movieId IN (\n    SELECT movieId \n    FROM ratings \n    GROUP BY movieId \n    HAVING COUNT(*) >= 100\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 9.6
     },
@@ -218,7 +218,7 @@
       "sql": "SELECT title\nFROM (\n    SELECT movieId, AVG(rating) AS avg_rating\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) >= 1000\n    ORDER BY avg_rating DESC\n    LIMIT 5\n) AS top_movies\nJOIN movies ON movies.movieId = top_movies.movieId\nORDER BY top_movies.avg_rating DESC;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 17.6
     },
@@ -230,7 +230,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE title LIKE '%(1995)%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.9
     },
@@ -242,7 +242,7 @@
       "sql": "SELECT tag\nFROM tags\nWHERE movieId = (\n    SELECT movieId\n    FROM movies\n    WHERE title = 'The Matrix (1999)'\n)\nGROUP BY tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 8.8
     },
@@ -254,7 +254,7 @@
       "sql": "SELECT COUNT(DISTINCT movieId)\nFROM tags\nWHERE userId = 123;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.1
     },
@@ -266,7 +266,7 @@
       "sql": "SELECT COUNT(DISTINCT movieId) \nFROM movies \nWHERE genres LIKE '%Horror%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 5.6
     },
@@ -278,7 +278,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 15.1
     },
@@ -290,7 +290,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = '';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 6.3
     },
@@ -302,7 +302,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE strftime('%Y', timestamp) = '2015';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 13.8
     },
@@ -314,7 +314,7 @@
       "sql": "SELECT movies.title, ratings.rating\nFROM ratings\nORDER BY ratings.timestamp ASC\nLIMIT 1;",
       "runs": false,
       "error": "no such column: movies.title",
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 6.1
     },
@@ -326,7 +326,7 @@
       "sql": "SELECT strftime('%Y', timestamp) AS year,\n       COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1262102400\nGROUP BY year\nORDER BY year;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 7.6
     },
@@ -338,7 +338,7 @@
       "sql": "SELECT title\nFROM movies\nWHERE movieId IN (\n    SELECT movieId\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) = 1\n)\nORDER BY (\n    SELECT rating\n    FROM ratings\n    WHERE movieId = movies.movieId\n    LIMIT 1\n) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 40.6
     },
@@ -350,7 +350,7 @@
       "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT DISTINCT movieId FROM tags);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.4
     },
@@ -362,7 +362,7 @@
       "sql": "SELECT userId\nFROM ratings\nWHERE rating = 5.0\nGROUP BY userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*)\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    )\n);",
       "runs": false,
       "error": "no such column: cnt",
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 15.5
     },
@@ -374,7 +374,7 @@
       "sql": "SELECT\n    m.title,\n    ROUND(100.0 * SUM(r.rating = 5.0) / COUNT(r.ratingId), 2) AS percentage_5\nFROM\n    movies m\nJOIN\n    ratings r ON m.movieId = r.movieId\nGROUP BY\n    m.movieId, m.title\nHAVING\n    COUNT(r.ratingId) >= 50\nORDER BY\n    percentage_5 DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 29.6
     },
@@ -386,7 +386,7 @@
       "sql": "SELECT userId\nFROM ratings\nWHERE movieId IN (\n    SELECT movieId\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n)\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = 4;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 26.1
     },
@@ -398,7 +398,7 @@
       "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', tags.timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 15.7
     },
@@ -410,7 +410,7 @@
       "sql": "SELECT director\nFROM movies\nGROUP BY director\nORDER BY COUNT(*) DESC\nLIMIT 1;",
       "runs": false,
       "error": "no such column: director",
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 5.7
     },
@@ -422,7 +422,7 @@
       "sql": "SELECT l.boxOfficeRevenue\nFROM movies m\nJOIN links l ON m.movieId = l.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY l.boxOfficeRevenue DESC\nLIMIT 1;",
       "runs": false,
       "error": "no such column: l.boxOfficeRevenue",
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 8.0
     },
@@ -434,7 +434,7 @@
       "sql": "SELECT COUNT(*) FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.3
     },
@@ -446,7 +446,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE userId = 42;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.5
     },
@@ -458,7 +458,7 @@
       "sql": "SELECT title FROM movies WHERE movieId = 318;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.9
     },
@@ -470,7 +470,7 @@
       "sql": "SELECT DISTINCT genres FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.8
     },
@@ -482,7 +482,7 @@
       "sql": "SELECT COUNT(DISTINCT userId) \nFROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.7
     },
@@ -494,7 +494,7 @@
       "sql": "SELECT MAX(rating) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.7
     },
@@ -506,7 +506,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = 'Comedy';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 14.2
     },
@@ -518,7 +518,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE rating = 5.0;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 7.6
     },
@@ -530,7 +530,7 @@
       "sql": "SELECT tmdbId FROM links WHERE movieId = 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 7.2
     },
@@ -542,7 +542,7 @@
       "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 16.6
     },
@@ -554,7 +554,7 @@
       "sql": "SELECT AVG(rating) \nFROM ratings \nWHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 22.9
     },
@@ -566,7 +566,7 @@
       "sql": "SELECT m.title, COUNT(r.ratingId) AS ratingCount\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY ratingCount DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 13.8
     },
@@ -578,7 +578,7 @@
       "sql": "SELECT m.genres,\n       AVG(r.rating) AS average_rating\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nGROUP BY m.genres;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.6
     },
@@ -590,7 +590,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE movieId IN (\n    SELECT movieId \n    FROM ratings \n    GROUP BY movieId \n    HAVING COUNT(*) >= 100\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 9.4
     },
@@ -602,7 +602,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 13.6
     },
@@ -614,7 +614,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE title LIKE '%(1995)%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 5.9
     },
@@ -626,7 +626,7 @@
       "sql": "SELECT tag\nFROM tags\nWHERE movieId = (\n    SELECT movieId\n    FROM movies\n    WHERE title = 'The Matrix (1999)'\n)\nGROUP BY tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 11.4
     },
@@ -638,7 +638,7 @@
       "sql": "SELECT COUNT(DISTINCT movieId) \nFROM tags \nWHERE userId = 123;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.8
     },
@@ -650,7 +650,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres LIKE '%Horror%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.1
     },
@@ -662,7 +662,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 17.1
     },
@@ -674,7 +674,7 @@
       "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = '';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 4.6
     },
@@ -686,7 +686,7 @@
       "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE strftime('%Y', timestamp) = '2015';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 6.4
     },
@@ -698,7 +698,7 @@
       "sql": "SELECT m.title, r.ratingId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 2,
       "seconds": 22.1
     },
@@ -710,7 +710,7 @@
       "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1262102400\nGROUP BY year\nORDER BY year;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 15.6
     },
@@ -722,7 +722,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.rating) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 17.8
     },
@@ -734,7 +734,7 @@
       "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT movieId FROM tags);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.5
     },
@@ -746,7 +746,7 @@
       "sql": "SELECT userId\nFROM ratings\nWHERE rating = 5.0\nGROUP BY userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    )\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 28.4
     },
@@ -758,7 +758,7 @@
       "sql": "SELECT m.title,\n       (SUM(r.rating = 5.0) * 100.0 / COUNT(r.rating)) AS percentage_5\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 50\nORDER BY percentage_5 DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 39.2
     },
@@ -770,7 +770,7 @@
       "sql": "SELECT userId\nFROM ratings\nWHERE movieId IN (\n    SELECT movieId\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n)\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = (\n    SELECT COUNT(*)\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 40.7
     },
@@ -782,7 +782,7 @@
       "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', tags.timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 14.4
     },
@@ -794,7 +794,7 @@
       "sql": "SELECT director\nFROM movies\nGROUP BY director\nORDER BY COUNT(*) DESC\nLIMIT 1;",
       "runs": false,
       "error": "no such column: director",
-      "correct": null,
+      "correct": false,
       "attempts": 3,
       "seconds": 23.9
     },
@@ -806,7 +806,7 @@
       "sql": "SELECT l.boxOfficeRevenue\nFROM links l\nJOIN movies m ON l.movieId = m.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY l.boxOfficeRevenue DESC\nLIMIT 1;",
       "runs": false,
       "error": "no such column: l.boxOfficeRevenue",
-      "correct": null,
+      "correct": false,
       "attempts": 3,
       "seconds": 30.1
     },
@@ -818,7 +818,7 @@
       "sql": "SELECT COUNT(*) FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 81.3
     },
@@ -830,7 +830,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE userId = 42;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 91.7
     },
@@ -842,7 +842,7 @@
       "sql": "SELECT title FROM movies WHERE movieId = 318;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 81.4
     },
@@ -854,7 +854,7 @@
       "sql": "SELECT DISTINCT genres FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 44.0
     },
@@ -866,7 +866,7 @@
       "sql": "SELECT COUNT(DISTINCT userId) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 15.9
     },
@@ -878,7 +878,7 @@
       "sql": "SELECT MAX(rating) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 50.3
     },
@@ -890,7 +890,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres = 'Comedy';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 12.4
     },
@@ -902,7 +902,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE rating = 5.0;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 19.0
     },
@@ -914,7 +914,7 @@
       "sql": "SELECT tmdbId FROM links WHERE movieId = 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.7
     },
@@ -926,7 +926,7 @@
       "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.4
     },
@@ -938,7 +938,7 @@
       "sql": "SELECT AVG(r.rating) AS average_rating\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title = 'Toy Story (1995)';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 185.6
     },
@@ -950,7 +950,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 9.6
     },
@@ -962,7 +962,7 @@
       "sql": "SELECT m.genres, AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 10.2
     },
@@ -974,7 +974,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE movieId IN (SELECT movieId FROM ratings GROUP BY movieId HAVING COUNT(*) >= 100);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 12.4
     },
@@ -986,7 +986,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.rating) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 13.5
     },
@@ -998,7 +998,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres LIKE '%1995%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 5.2
     },
@@ -1010,7 +1010,7 @@
       "sql": "SELECT tags.tag\nFROM tags\nJOIN movies ON tags.movieId = movies.movieId\nWHERE movies.title = 'The Matrix (1999)'\nGROUP BY tags.tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 14.8
     },
@@ -1022,7 +1022,7 @@
       "sql": "SELECT COUNT(DISTINCT movieId) AS distinct_movie_count\nFROM tags\nWHERE userId = 123;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.9
     },
@@ -1034,7 +1034,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres LIKE '%Horror%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.4
     },
@@ -1046,7 +1046,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId\nHAVING COUNT(r.rating) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 36.2
     },
@@ -1058,7 +1058,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres IS NULL OR genres = '';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 3.6
     },
@@ -1070,7 +1070,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE timestamp = 2015;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 3.3
     },
@@ -1082,7 +1082,7 @@
       "sql": "SELECT m.title, r.timestamp\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 27.0
     },
@@ -1094,7 +1094,7 @@
       "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 200001 AND 201101\nGROUP BY year\nORDER BY year;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 8.4
     },
@@ -1106,7 +1106,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.rating IS NOT NULL\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 13.4
     },
@@ -1118,7 +1118,7 @@
       "sql": "SELECT m.title\nFROM movies m\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM tags t\n    WHERE t.movieId = m.movieId\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.1
     },
@@ -1130,7 +1130,7 @@
       "sql": "SELECT r.userId\nFROM ratings r\nWHERE r.rating = 5.0\nGROUP BY r.userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    ) AS sub\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 23.4
     },
@@ -1142,7 +1142,7 @@
       "sql": "SELECT \n    m.title,\n    ROUND(100.0 * SUM(CASE WHEN r.rating = 5.0 THEN 1 ELSE 0 END) / COUNT(r.rating), 2) AS rating_percentage\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 50\nORDER BY rating_percentage DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 16.6
     },
@@ -1154,7 +1154,7 @@
       "sql": "SELECT r.userId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\nGROUP BY r.userId\nHAVING COUNT(DISTINCT r.movieId) = 4;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 25.0
     },
@@ -1166,7 +1166,7 @@
       "sql": "The provided SQLite database schema does not include any information about users or their ages. Therefore, it is not possible to write an SQL query to determine the age of user 42 based on the given schema.",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.6
     },
@@ -1178,7 +1178,7 @@
       "sql": "The provided schema does not include any information about directors or their movies. Therefore, it is not possible to write an SQL query to determine which director has the most movies in the database based on the given schema.",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.0
     },
@@ -1190,7 +1190,7 @@
       "sql": "The provided SQLite database schema does not include any tables or columns related to box office revenue or movie grossing information. Therefore, it is not possible to write an SQL query to determine the box office revenue of the highest-grossing Comedy based on the given schema.",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.3
     },
@@ -1202,7 +1202,7 @@
       "sql": "SELECT COUNT(*) FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 2.4
     },
@@ -1214,7 +1214,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE userId = 42;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.6
     },
@@ -1226,7 +1226,7 @@
       "sql": "SELECT title FROM movies WHERE movieId = 318;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.4
     },
@@ -1238,7 +1238,7 @@
       "sql": "SELECT DISTINCT genres FROM movies;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 7.0
     },
@@ -1250,7 +1250,7 @@
       "sql": "SELECT COUNT(DISTINCT userId) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.0
     },
@@ -1262,7 +1262,7 @@
       "sql": "SELECT MAX(rating) FROM ratings;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.7
     },
@@ -1274,7 +1274,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres = 'Comedy';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.4
     },
@@ -1286,7 +1286,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE rating = 5.0;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.8
     },
@@ -1298,7 +1298,7 @@
       "sql": "SELECT tmdbId FROM links WHERE movieId = 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 18.4
     },
@@ -1310,7 +1310,7 @@
       "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 57.3
     },
@@ -1322,7 +1322,7 @@
       "sql": "SELECT AVG(r.rating) AS average_rating\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title = 'Toy Story (1995)';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 69.7
     },
@@ -1334,7 +1334,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 11.7
     },
@@ -1346,7 +1346,7 @@
       "sql": "SELECT m.genres, AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 8.0
     },
@@ -1358,7 +1358,7 @@
       "sql": "SELECT COUNT(*) AS movie_count\nFROM (\n    SELECT movieId\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) >= 100\n) AS sub;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 7.4
     },
@@ -1370,7 +1370,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.rating) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 10.0
     },
@@ -1382,7 +1382,7 @@
       "sql": "SELECT COUNT(*) AS movie_count\nFROM movies\nWHERE title LIKE '%1995%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 5.3
     },
@@ -1394,7 +1394,7 @@
       "sql": "SELECT t.tag\nFROM tags t\nJOIN movies m ON t.movieId = m.movieId\nWHERE m.title = 'The Matrix (1999)'\nGROUP BY t.tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 10.3
     },
@@ -1406,7 +1406,7 @@
       "sql": "SELECT COUNT(DISTINCT movieId) AS distinct_movie_count\nFROM tags\nWHERE userId = 123;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 4.7
     },
@@ -1418,7 +1418,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres LIKE '%Horror%';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 3.5
     },
@@ -1430,7 +1430,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId\nHAVING COUNT(r.rating) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 12.0
     },
@@ -1442,7 +1442,7 @@
       "sql": "SELECT COUNT(*) FROM movies WHERE genres IS NULL OR genres = '';",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 4.4
     },
@@ -1454,7 +1454,7 @@
       "sql": "SELECT COUNT(*) FROM ratings WHERE timestamp BETWEEN 2015 AND 2015;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 3.7
     },
@@ -1466,7 +1466,7 @@
       "sql": "SELECT m.title, r.timestamp\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE r.timestamp = (SELECT MIN(timestamp) FROM ratings);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 6.7
     },
@@ -1478,7 +1478,7 @@
       "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 200001 AND 201101\nGROUP BY year\nORDER BY year;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 8.1
     },
@@ -1490,7 +1490,7 @@
       "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.ratingId = (\n    SELECT MAX(r2.ratingId)\n    FROM ratings r2\n    WHERE r2.movieId = m.movieId\n)\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) = 1;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": false,
       "attempts": 1,
       "seconds": 34.0
     },
@@ -1502,7 +1502,7 @@
       "sql": "SELECT m.title\nFROM movies m\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM tags t\n    WHERE t.movieId = m.movieId\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 15.5
     },
@@ -1514,7 +1514,7 @@
       "sql": "SELECT r.userId\nFROM ratings r\nWHERE r.rating = 5.0\nGROUP BY r.userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    ) AS sub\n);",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 16.1
     },
@@ -1526,7 +1526,7 @@
       "sql": "SELECT \n    m.title,\n    (SUM(CASE WHEN r.rating = 5.0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS rating_percentage\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(*) >= 50\nORDER BY rating_percentage DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 20.7
     },
@@ -1538,7 +1538,7 @@
       "sql": "SELECT r.userId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\nGROUP BY r.userId\nHAVING COUNT(DISTINCT r.movieId) = 4;",
       "runs": true,
       "error": null,
-      "correct": null,
+      "correct": true,
       "attempts": 1,
       "seconds": 15.1
     },
@@ -1550,7 +1550,7 @@
       "sql": "The SQL query to find the age of user 42 is:\n\nSELECT AVG(rating) AS age FROM ratings WHERE userId = 42;",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 3,
       "seconds": 18.6
     },
@@ -1562,7 +1562,7 @@
       "sql": "The provided SQLite database schema does not include any information about directors or their movies. Therefore, it is not possible to write an SQL query to determine which director has the most movies in the database based on the given schema.",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 3,
       "seconds": 29.5
     },
@@ -1574,7 +1574,7 @@
       "sql": "The provided SQLite database schema does not include any tables or columns related to box office revenue or movie grossing information. Therefore, it is not possible to write an SQL query to retrieve the box office revenue of the highest-grossing Comedy based on the given schema.",
       "runs": false,
       "error": "near \"The\": syntax error",
-      "correct": null,
+      "correct": true,
       "attempts": 3,
       "seconds": 27.6
     }

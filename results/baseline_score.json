@@ -1,0 +1,265 @@
+{
+  "questions": 32,
+  "correct": 23,
+  "crashed": 3,
+  "accuracy": 71.9,
+  "failure_rate": 9.4,
+  "records": [
+    {
+      "id": "q001",
+      "question": "How many movies are in the database?",
+      "sql": "SELECT COUNT(*) FROM movies;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q002",
+      "question": "How many ratings has user 42 submitted?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE userId = 42;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q003",
+      "question": "What is the title of the movie with movieId 318?",
+      "sql": "SELECT title\nFROM movies\nWHERE movieId = 318;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q004",
+      "question": "List all distinct genre strings that appear in the movies table.",
+      "sql": "SELECT DISTINCT genres FROM movies;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q005",
+      "question": "How many users have rated at least one movie?",
+      "sql": "SELECT COUNT(DISTINCT userId) \nFROM ratings;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q006",
+      "question": "What is the highest rating value that appears in the ratings table?",
+      "sql": "SELECT MAX(rating) FROM ratings;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q007",
+      "question": "How many movies have the exact genre string 'Comedy'?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = 'Comedy';",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q008",
+      "question": "How many ratings are exactly 5.0?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE rating = 5.0;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q009",
+      "question": "What is the tmdbId of the movie with movieId 1?",
+      "sql": "SELECT tmdbId\nFROM links\nWHERE movieId = 1;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q010",
+      "question": "How many distinct tags appear in the tags table?",
+      "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q011",
+      "question": "What is the average rating of 'Toy Story (1995)'?",
+      "sql": "SELECT AVG(rating) AS average_rating\nFROM ratings\nWHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q012",
+      "question": "List the top 10 movies by number of ratings, from most to least.",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q013",
+      "question": "What is the average rating for each genre string?",
+      "sql": "SELECT m.genres,\n       AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q014",
+      "question": "How many movies have at least 100 ratings?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE movieId IN (\n    SELECT movieId \n    FROM ratings \n    GROUP BY movieId \n    HAVING COUNT(*) >= 100\n);",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q015",
+      "question": "Find the 5 movies with the highest average rating among movies that have at least 1000 ratings.",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q016",
+      "question": "How many movies were released in 1995, according to the year in parentheses in the title?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE title LIKE '%(1995)%';",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q017",
+      "question": "What are the 3 most common tags applied to the movie 'The Matrix (1999)'?",
+      "sql": "SELECT tag\nFROM tags\nWHERE movieId = (\n    SELECT movieId\n    FROM movies\n    WHERE title = 'The Matrix (1999)'\n)\nGROUP BY tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q018",
+      "question": "How many distinct movies has user 123 tagged?",
+      "sql": "SELECT COUNT(DISTINCT movieId)\nFROM tags\nWHERE userId = 123;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q019",
+      "question": "How many movies include 'Horror' as one of their genres?",
+      "sql": "SELECT COUNT(DISTINCT movieId) \nFROM movies \nWHERE genres LIKE '%Horror%';",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q020",
+      "question": "What is the highest-rated movie whose genres include both 'Action' and 'Comedy', with at least 500 ratings?",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%'\n  AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q021",
+      "question": "Count movies tagged as having no genres listed.",
+      "sql": "SELECT COUNT(DISTINCT m.movieId)\nFROM movies m\nJOIN tags t ON m.movieId = t.movieId\nWHERE m.genres = '';",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q022",
+      "question": "How many ratings were submitted in 2015?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE strftime('%Y', timestamp) = '2015';",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q023",
+      "question": "What was the earliest rating in the dataset, and what movie was it for?",
+      "sql": "SELECT movies.title, ratings.rating\nFROM ratings\nORDER BY ratings.timestamp ASC\nLIMIT 1;",
+      "crashed": true,
+      "error": "no such column: movies.title",
+      "correct": false
+    },
+    {
+      "id": "q024",
+      "question": "How many ratings per year were submitted, from 2000 through 2010?",
+      "sql": "SELECT strftime('%Y', timestamp) AS year,\n       COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1262304000\nGROUP BY year\nORDER BY year;",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q025",
+      "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
+      "sql": "SELECT title\nFROM movies\nWHERE movieId IN (\n    SELECT movieId\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) = 1\n    ORDER BY AVG(rating) DESC\n    LIMIT 1\n);",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q026",
+      "question": "List all movies that have no tags in the tags table.",
+      "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT movieId FROM tags);",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q027",
+      "question": "Find the user who gave the most 5.0 ratings. If there's a tie, return all tied users.",
+      "sql": "SELECT userId\nFROM ratings\nWHERE rating = 5.0\nGROUP BY userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    )\n);",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q028",
+      "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
+      "sql": "SELECT\n    m.movieId,\n    m.title,\n    (SUM(r.rating = 5.0) * 100.0 / COUNT(*)) AS percentage_5\nFROM\n    movies m\nJOIN\n    ratings r ON m.movieId = r.movieId\nGROUP BY\n    m.movieId,\n    m.title\nHAVING\n    COUNT(*) >= 50\nORDER BY\n    percentage_5 DESC\nLIMIT 5;",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q029",
+      "question": "Which users have rated every movie in the Toy Story series (Toy Story, Toy Story 2, Toy Story 3, Toy Story 4)?",
+      "sql": "SELECT userId\nFROM ratings\nWHERE movieId IN (\n    SELECT movieId\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n)\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = (\n    SELECT COUNT(*)\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n);",
+      "crashed": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "id": "q030",
+      "question": "What is the age of user 42?",
+      "sql": "SELECT (strftime('%Y','now') - strftime('%Y','%s')) AS age\nFROM (\n    SELECT MAX(timestamp) AS max_timestamp\n    FROM ratings\n    WHERE userId = 42\n) AS latest\nWHERE latest.max_timestamp < ((strftime('%Y','now') - 1) * 365 * 24 * 60 * 60 + strftime('%j','now') - 1);",
+      "crashed": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "id": "q031",
+      "question": "Which director has the most movies in the database?",
+      "sql": "SELECT director\nFROM movies\nGROUP BY director\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+      "crashed": true,
+      "error": "no such column: director",
+      "correct": false
+    },
+    {
+      "id": "q032",
+      "question": "What is the box office revenue of the highest-grossing Comedy?",
+      "sql": "SELECT MAX(box_office) \nFROM movies \nWHERE genres LIKE '%Comedy%';\nNote: The above query assumes that the box office revenue is stored in a column named `box_office` in the `movies` table. If the box office revenue is stored in a different column or in a separate table, you would need to adjust the query accordingly. Additionally, if the box office revenue is not directly stored in the `movies` table but in another table (e.g., a `box_office` table with a foreign key to `movies`), you would need to join that table to retrieve the revenue information.",
+      "crashed": true,
+      "error": "no such column: box_office",
+      "correct": false
+    }
+  ]
+}

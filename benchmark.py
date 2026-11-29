@@ -10,7 +10,8 @@ Usage (repo root, Ollama running, data/movielens.db built):
     python benchmark.py --models granite4.1:3b
 
 Outputs results/benchmark.json + results/benchmark.md.
-"Ran" = no SQLite error. Add "gold_sql" to a question to also get accuracy.
+"Ran" = no SQLite error. Accuracy is graded with scorer.py (#16).
+    python benchmark.py --regrade   # re-grade saved results, no model needed
 """
 import argparse
 import json
@@ -24,12 +25,13 @@ from mellea.stdlib.requirements import req, simple_validate
 from mellea.stdlib.sampling import RepairTemplateStrategy
 
 from baseline import SCHEMA, strip_code_fences
+from scorer import is_correct
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "data" / "movielens.db"
 QUESTIONS = ROOT / "tests" / "questions.json"
 RESULTS = ROOT / "results"
-MODELS = ["granite4.1:3b", "granite4.1:8b"]
+MODELS = ["granite4.1:3b", "granite4:1b"]  # 8b ran out of memory on a student laptop
 LOOP_BUDGET = 3
 
 
@@ -77,12 +79,6 @@ def mellea_generate(m, question):
 SYSTEMS = {"baseline": baseline_generate, "mellea": mellea_generate}
 
 
-def same_rows(a, b):
-    # order + column names don't matter, floats rounded
-    norm = lambda rows: sorted(tuple(round(v, 4) if isinstance(v, float) else v for v in r) for r in rows)
-    return norm(a) == norm(b)
-
-
 def evaluate(system, generate, m, model, questions):
     out = []
     for q in questions:
@@ -92,10 +88,7 @@ def evaluate(system, generate, m, model, questions):
             rows, err = run_sql(sql)
         except Exception as e:  # model blowing up counts as a crash
             sql, tries, rows, err = "", 0, None, f"generation failed: {e}"
-        correct = None
-        if q.get("gold_sql"):
-            gold, _ = run_sql(q["gold_sql"])
-            correct = rows is not None and gold is not None and same_rows(rows, gold)
+        correct = is_correct(q["id"], rows, sql)
         out.append(dict(model=model, system=system, id=q["id"], question=q["question"], sql=sql,
                         runs=err is None, error=err, correct=correct, attempts=tries,
                         seconds=round(time.time() - t, 1)))
@@ -129,7 +122,17 @@ def main():
     ap = argparse.ArgumentParser(description="baseline vs. Mellea benchmark (#14)")
     ap.add_argument("--models", nargs="+", default=MODELS)
     ap.add_argument("--limit", type=int, help="only run the first N questions")
+    ap.add_argument("--regrade", action="store_true",
+                    help="re-grade results/benchmark.json with scorer.py instead of running models")
     args = ap.parse_args()
+
+    if args.regrade:
+        records = json.loads((RESULTS / "benchmark.json").read_text())["records"]
+        for r in records:
+            rows, _ = run_sql(r["sql"]) if r["sql"] else (None, None)
+            r["correct"] = is_correct(r["id"], rows, r["sql"])
+        save(records)
+        return
 
     if not DB_PATH.exists():
         raise SystemExit("data/movielens.db not found. Run: python scripts/setup_db.py")
@@ -144,6 +147,10 @@ def main():
             print(f"\n== {model} / {name} ({len(questions)} questions)")
             records += evaluate(name, gen, m, model, questions)
 
+    save(records)
+
+
+def save(records):
     summary = summarize(records)
     table = to_markdown(summary)
     RESULTS.mkdir(exist_ok=True)
