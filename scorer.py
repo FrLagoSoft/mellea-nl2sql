@@ -15,6 +15,7 @@ Rules (kept simple on purpose):
 - unanswerable questions (gold is None): correct only if the model doesn't
   return a query, since there's nothing in the database to answer them with
 """
+import re
 import json
 import sqlite3
 from collections import Counter
@@ -51,7 +52,8 @@ def _columns(rows):
 def is_correct(qid, rows, sql=""):
     gold_sql = GOLD[qid]
     if gold_sql is None:  # unanswerable: right answer is "no query"
-        return not sql.strip().upper().startswith(("SELECT", "WITH"))
+        # A query hidden inside a sentence ("The SQL query is: SELECT ...") still counts as an attempt.
+        return re.search(r"\b(SELECT|WITH)\b", sql) is None
     if rows is None:
         return False
     gold, _ = run_sql(gold_sql)

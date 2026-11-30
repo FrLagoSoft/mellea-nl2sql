@@ -94,16 +94,18 @@ Saves `results/benchmark.json` + `results/benchmark.md`.
 | granite4.1:3b | baseline | 28/32 | 4 | 22/32 (69%) | 1.0 | 18.2 |
 | granite4.1:3b | mellea | **30/32** | **2** | **24/32 (75%)** | 1.16 | 13.8 |
 | granite4:1b | baseline | 29/32 | 3 | 26/32 (81%) | 1.0 | 26.8 |
-| granite4:1b | mellea | 29/32 | 3 | **27/32 (84%)** | 1.19 | 14.2 |
+| granite4:1b | mellea | 29/32 | 3 | 26/32 (81%) | 1.19 | 14.2 |
 
 Accuracy is graded with `scorer.py` and the answer key from #16 (`python benchmark.py --regrade` re-grades the saved results without running the models).
 
 ### Why Mellea helped
 
-- **Mellea raised accuracy on both sizes:** 3b went 22 → 24, 1b went 26 → 27.
+- **Mellea raised accuracy on the 3b model (22 → 24). On the 1b it stayed the same (26 → 26).**
 - **3b: crashes cut in half (4 → 2).** It got the SQLite error back and fixed its own SQL (q023 and q027 went from wrong to right).
-- **1b: same crash count, but one more right answer** (q016, where the first try was wrong).
-- **Why 1b beats 3b overall:** the 1b model said "I can't answer that" on the 3 trick questions (q030-q032), which is the right answer. The 3b model made up a `director` column, a `box_office` column and a user's age. Mellea's check here is only "the SQL must run", so it can't fix made-up answers; a requirement like "only use columns in the schema" would be the next step.
+- **1b: same crash count and same score.** Mellea fixed q016 (the first try was wrong), but on q030 it made up a user's age inside a sentence ("The SQL query to find the age of user 42 is: SELECT AVG(rating) AS age ..."), so one gain and one loss.
+- *Grading fix (Nov 30):* the scorer first counted that q030 answer as "refused" because the text didn't start with `SELECT`. It now counts any `SELECT` in the answer as an attempt. Re-graded with `python benchmark.py --regrade` (no models rerun); only that one answer changed (1b mellea 27 → 26).
+- *Why the 3b baseline here (22 right, 4 crashed) differs from the #16 section above (23 right, 3 crashed):* they are two separate runs (Nov 27 and Nov 28). The model can write slightly different SQL each time it runs, so the counts move by about one question. This table compares baseline and Mellea from the same run.
+- **Why 1b beats 3b overall:** the 1b model said "I can't answer that" on the 3 trick questions (q030-q032) in the baseline, which is the right answer. The 3b model made up a `director` column, a `boxOfficeRevenue` column and a user's age. Mellea's check here is only "the SQL must run", so it can't fix made-up answers; a requirement like "only use columns in the schema" would be the next step.
 - **Takeaway:** Mellea's retry loop fixes queries that crash, on both model sizes. It doesn't catch queries that run but answer the wrong thing.
 
 ### Notes
