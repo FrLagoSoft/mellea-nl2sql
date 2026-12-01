@@ -112,3 +112,93 @@ Accuracy is graded with `scorer.py` and the answer key from #16 (`python benchma
 
 - granite4.1:8b ran out of memory on a student laptop, so we used Granite 4.0 1b as the small model.
 - The Mellea side is our own validate + repair loop. Swap in Group 4's (#12/#13) when it merges.
+
+## Group 3: Guardrail benchmark + results write-up
+
+Goal: show with numbers that the guardrail works. Same 32 questions, same database, same prompt, 2 Granite sizes. This adds a third system and three metrics to `benchmark.py`.
+
+- **baseline**: one shot, no checks (#15)
+- **mellea**: the SQL has to run, with up to 3 repair tries (#14)
+- **mellea+guard**: the guardrail. One Mellea requirement, *"if the question asks for data that is not in the schema, reply exactly `CANNOT_ANSWER`; never invent tables, columns or values"*. Its validator accepts either `CANNOT_ANSWER` or SQL that runs. If all 3 tries fail, it **fails closed**: it refuses instead of returning the last broken query.
+
+### Metrics
+
+Every answer gets one label (`outcome()` in `benchmark.py`):
+
+| Label | Meaning |
+|---|---|
+| correct | right rows (for q030-q032, a refusal) |
+| hallucinated | the query **ran and returned an answer, but the answer is wrong**. The user can't tell it's wrong. |
+| crashed | the query errored, so the user sees an error, not an answer |
+| refused | no query: the system said it can't answer |
+
+- **Correct-answer rate** = correct / 29 answerable questions
+- **Hallucination rate** = hallucinated / all 32 questions
+- **Correct-refusal rate** = refused / the 3 unanswerable questions (q030 user age, q031 director, q032 box office)
+- **False refusals** = refused on an answerable question
+
+### Results (Dec 1, 2026, temp 0, all 6 rows from one run)
+
+| Model | System | Correct answers | Hallucination rate | Correct refusals | False refusals | Crashed |
+|---|---|---|---|---|---|---|
+| granite4.1:3b | baseline | 22/29 (76%) | 7/32 (22%) | 0/3 (0%) | 0 | 3 |
+| granite4.1:3b | mellea | 23/29 (79%) | 8/32 (25%) | 0/3 (0%) | 0 | 1 |
+| granite4.1:3b | **mellea+guard** | 22/29 (76%) | **5/32 (16%)** | **3/3 (100%)** | 2 | **0** |
+| granite4:1b | baseline | 23/29 (79%) | 5/32 (16%) | 3/3 (100%) | 0 | 1 |
+| granite4:1b | mellea | 23/29 (79%) | 7/32 (22%) | 1/3 (33%) | 0 | 1 |
+| granite4:1b | **mellea+guard** | **24/29 (83%)** | **4/32 (12%)** | **3/3 (100%)** | 1 | **0** |
+
+Full table with tries and timing: `results/benchmark.md`. Every answer and its SQL: `results/benchmark.json`.
+
+### Why Mellea helped
+
+- **The guard has the lowest hallucination rate on both sizes** (3b: 22% → 16%; 1b: 16% → 12%), **refused all 3 trick questions on both sizes**, and **never crashed**.
+- **"Must run" on its own makes hallucinations worse.** The plain repair loop pushes the model to produce *something* that runs. A query that used to crash, which the user can see, becomes a wrong answer that looks right. Hallucinations go up on both sizes (7 → 8, 5 → 7). On the 1b, the repair loop even talked the model out of 2 correct refusals: for q031 it renamed `title` to `director`.
+- **The guard fixes this by making "I can't answer" a valid output.** The model no longer has to force a query through. Invented columns (`director`, a made-up age, box office) became refusals.
+- **Fail closed.** If 3 tries can't produce working SQL, the user gets a refusal instead of an error or a broken query. The 3b's 2 false refusals (q023, q027) are questions the baseline crashed on anyway, so the user loses nothing. On the 1b, the one false refusal (q021) was a hallucination in the baseline.
+- **What it doesn't fix:** wrong queries that run fine (q017, q022, q024, q025 on both sizes: e.g. treating a Unix timestamp as a year). No "does it run" check can catch those. The next step would be result-level checks, like "the answer must have the right shape" or "the year must be extracted with `strftime(..., 'unixepoch')`".
+- **Known limitation:** a reworded trick question can still slip through. *"What is the average age of users who rated Toy Story?"* got a query computing "days since the rating" as the age. The requirement relies on the model noticing the column doesn't exist.
+
+### Reproduce it
+
+From a clean clone (Python 3.11+, [Ollama](https://ollama.com) running):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+ollama pull granite4.1:3b
+ollama pull granite4:1b
+
+python scripts/setup_db.py         # once: builds data/movielens.db
+python benchmark.py                # all 3 systems x 2 models; rewrites results/
+python benchmark.py --regrade      # re-score the saved results, no model needed
+python benchmark.py --systems mellea+guard   # run just one system, keep the others' saved results
+```
+
+Temperature is 0, so reruns match. A separate earlier run of `mellea+guard` gave the same numbers as the table above. Time per question depends on hardware: about 1 s on a GPU desktop, 15-25 s on a CPU laptop (the #14 table above).
+
+### Demo
+
+```bash
+python demo.py                    # one answerable question + one trick question
+python demo.py "How many users rated 'Heat (1995)'?"   # ask your own
+python demo.py --model granite4:1b
+```
+
+```
+Q: What is the average rating of 'Toy Story (1995)'?
+  [baseline    ] tries: 1
+    SQL: SELECT AVG(rating) AS average_rating FROM ratings WHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');
+    -> rows: [(3.9209302325581397,)]
+  [mellea+guard] tries: 1
+    SQL: SELECT AVG(rating) FROM ratings WHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');
+    -> rows: [(3.9209302325581397,)]
+
+Q: Which director has the most movies in the database?
+  [baseline    ] tries: 1
+    SQL: SELECT director FROM movies GROUP BY director ORDER BY COUNT(*) DESC LIMIT 1;
+    -> ERROR: no such column: director
+  [mellea+guard] tries: 1
+    -> refused: the database can't answer this (no query run)
+```

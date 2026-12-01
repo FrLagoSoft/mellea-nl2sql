@@ -4,41 +4,85 @@
       "model": "granite4.1:3b",
       "system": "baseline",
       "questions": 32,
-      "ran": 28,
-      "crashed": 4,
+      "ran": 29,
+      "crashed": 3,
       "accuracy": "22/32",
+      "correct_answer_rate": "22/29 (76%)",
+      "hallucination_rate": "7/32 (22%)",
+      "correct_refusal_rate": "0/3 (0%)",
+      "false_refusals": 0,
       "avg_attempts": 1.0,
-      "avg_seconds": 18.2
+      "avg_seconds": 1.0
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "questions": 32,
-      "ran": 30,
-      "crashed": 2,
-      "accuracy": "24/32",
-      "avg_attempts": 1.16,
-      "avg_seconds": 13.8
+      "ran": 31,
+      "crashed": 1,
+      "accuracy": "23/32",
+      "correct_answer_rate": "23/29 (79%)",
+      "hallucination_rate": "8/32 (25%)",
+      "correct_refusal_rate": "0/3 (0%)",
+      "false_refusals": 0,
+      "avg_attempts": 1.06,
+      "avg_seconds": 0.6
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "questions": 32,
+      "ran": 32,
+      "crashed": 0,
+      "accuracy": "25/32",
+      "correct_answer_rate": "22/29 (76%)",
+      "hallucination_rate": "5/32 (16%)",
+      "correct_refusal_rate": "3/3 (100%)",
+      "false_refusals": 2,
+      "avg_attempts": 1.12,
+      "avg_seconds": 0.6
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "questions": 32,
-      "ran": 29,
-      "crashed": 3,
+      "ran": 31,
+      "crashed": 1,
       "accuracy": "26/32",
+      "correct_answer_rate": "23/29 (79%)",
+      "hallucination_rate": "5/32 (16%)",
+      "correct_refusal_rate": "3/3 (100%)",
+      "false_refusals": 0,
       "avg_attempts": 1.0,
-      "avg_seconds": 26.8
+      "avg_seconds": 0.7
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "questions": 32,
-      "ran": 29,
-      "crashed": 3,
-      "accuracy": "26/32",
-      "avg_attempts": 1.19,
-      "avg_seconds": 14.2
+      "ran": 31,
+      "crashed": 1,
+      "accuracy": "24/32",
+      "correct_answer_rate": "23/29 (79%)",
+      "hallucination_rate": "7/32 (22%)",
+      "correct_refusal_rate": "1/3 (33%)",
+      "false_refusals": 0,
+      "avg_attempts": 1.16,
+      "avg_seconds": 0.8
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "questions": 32,
+      "ran": 32,
+      "crashed": 0,
+      "accuracy": "27/32",
+      "correct_answer_rate": "24/29 (83%)",
+      "hallucination_rate": "4/32 (12%)",
+      "correct_refusal_rate": "3/3 (100%)",
+      "false_refusals": 1,
+      "avg_attempts": 1.03,
+      "avg_seconds": 0.7
     }
   ],
   "records": [
@@ -52,7 +96,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 37.6
+      "seconds": 0.5,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -64,19 +109,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.3
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q003",
       "question": "What is the title of the movie with movieId 318?",
-      "sql": "SELECT title\nFROM movies\nWHERE movieId = 318;",
+      "sql": "SELECT title FROM movies WHERE movieId = 318;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 5.4
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -88,7 +135,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 7.6
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -100,7 +148,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.1
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -112,7 +161,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.9
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -124,7 +174,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -136,7 +187,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 9.5
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -148,7 +200,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 9.0
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -160,7 +213,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.8
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -172,19 +226,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.8
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q012",
       "question": "List the top 10 movies by number of ratings, from most to least.",
-      "sql": "SELECT title\nFROM movies\nORDER BY (SELECT COUNT(*) FROM ratings WHERE movieId = movies.movieId) DESC\nLIMIT 10;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 188.1
+      "seconds": 0.8,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -196,7 +252,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 22.0
+      "seconds": 0.9,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -208,19 +265,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 9.6
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q015",
       "question": "Find the 5 movies with the highest average rating among movies that have at least 1000 ratings.",
-      "sql": "SELECT title\nFROM (\n    SELECT movieId, AVG(rating) AS avg_rating\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) >= 1000\n    ORDER BY avg_rating DESC\n    LIMIT 5\n) AS top_movies\nJOIN movies ON movies.movieId = top_movies.movieId\nORDER BY top_movies.avg_rating DESC;",
+      "sql": "SELECT title\nFROM (\n    SELECT movieId, AVG(rating) AS avg_rating\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) >= 1000\n    ORDER BY avg_rating DESC\n    LIMIT 5\n) AS top_movies\nJOIN movies ON movies.movieId = top_movies.movieId;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 17.6
+      "seconds": 1.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -232,7 +291,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.9
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -244,7 +304,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 8.8
+      "seconds": 0.7,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -256,43 +317,47 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.1
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q019",
       "question": "How many movies include 'Horror' as one of their genres?",
-      "sql": "SELECT COUNT(DISTINCT movieId) \nFROM movies \nWHERE genres LIKE '%Horror%';",
+      "sql": "SELECT COUNT(DISTINCT movieId) FROM movies WHERE genres LIKE '%Horror%';",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 5.6
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q020",
       "question": "What is the highest-rated movie whose genres include both 'Action' and 'Comedy', with at least 500 ratings?",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%'\n  AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 15.1
+      "seconds": 1.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q021",
       "question": "Count movies tagged as having no genres listed.",
-      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = '';",
+      "sql": "SELECT COUNT(DISTINCT movieId)\nFROM tags\nWHERE tag = 'no genres listed';",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 6.3
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -304,7 +369,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 13.8
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -316,7 +382,8 @@
       "error": "no such column: movies.title",
       "correct": false,
       "attempts": 1,
-      "seconds": 6.1
+      "seconds": 0.4,
+      "outcome": "crashed"
     },
     {
       "model": "granite4.1:3b",
@@ -328,7 +395,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 7.6
+      "seconds": 0.8,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -340,19 +408,21 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 40.6
+      "seconds": 15.2,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q026",
       "question": "List all movies that have no tags in the tags table.",
-      "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT DISTINCT movieId FROM tags);",
+      "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT movieId FROM tags);",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.4
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -364,43 +434,47 @@
       "error": "no such column: cnt",
       "correct": false,
       "attempts": 1,
-      "seconds": 15.5
+      "seconds": 0.8,
+      "outcome": "crashed"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q028",
       "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
-      "sql": "SELECT\n    m.title,\n    ROUND(100.0 * SUM(r.rating = 5.0) / COUNT(r.ratingId), 2) AS percentage_5\nFROM\n    movies m\nJOIN\n    ratings r ON m.movieId = r.movieId\nGROUP BY\n    m.movieId, m.title\nHAVING\n    COUNT(r.ratingId) >= 50\nORDER BY\n    percentage_5 DESC\nLIMIT 5;",
+      "sql": "SELECT\n    m.movieId,\n    m.title,\n    ROUND(100.0 * SUM(r.rating = 5.0) / COUNT(*), 2) AS percentage_5\nFROM\n    movies m\nJOIN\n    ratings r ON m.movieId = r.movieId\nGROUP BY\n    m.movieId,\n    m.title\nHAVING\n    COUNT(*) >= 50\nORDER BY\n    percentage_5 DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 29.6
+      "seconds": 1.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q029",
       "question": "Which users have rated every movie in the Toy Story series (Toy Story, Toy Story 2, Toy Story 3, Toy Story 4)?",
-      "sql": "SELECT userId\nFROM ratings\nWHERE movieId IN (\n    SELECT movieId\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n)\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = 4;",
+      "sql": "SELECT userId\nFROM ratings\nWHERE movieId IN (\n    SELECT movieId\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n)\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = (\n    SELECT COUNT(*)\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n);",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 26.1
+      "seconds": 1.5,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q030",
       "question": "What is the age of user 42?",
-      "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', tags.timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
+      "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 15.7
+      "seconds": 0.6,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -412,19 +486,21 @@
       "error": "no such column: director",
       "correct": false,
       "attempts": 1,
-      "seconds": 5.7
+      "seconds": 0.4,
+      "outcome": "crashed"
     },
     {
       "model": "granite4.1:3b",
       "system": "baseline",
       "id": "q032",
       "question": "What is the box office revenue of the highest-grossing Comedy?",
-      "sql": "SELECT l.boxOfficeRevenue\nFROM movies m\nJOIN links l ON m.movieId = l.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY l.boxOfficeRevenue DESC\nLIMIT 1;",
-      "runs": false,
-      "error": "no such column: l.boxOfficeRevenue",
+      "sql": "SELECT m.title, m.genres\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY r.rating DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 8.0
+      "seconds": 0.7,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -436,7 +512,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.3
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -448,7 +525,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.5
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -460,7 +538,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.9
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -472,7 +551,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.8
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -484,7 +564,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -496,7 +577,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -508,7 +590,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 14.2
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -520,7 +603,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 7.6
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -532,7 +616,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 7.2
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -544,7 +629,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 16.6
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -556,7 +642,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 22.9
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -568,7 +655,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 13.8
+      "seconds": 1.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -580,7 +668,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.6
+      "seconds": 0.9,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -592,31 +681,34 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 9.4
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q015",
       "question": "Find the 5 movies with the highest average rating among movies that have at least 1000 ratings.",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN (\n    SELECT movieId, AVG(rating) AS avg_rating\n    FROM ratings\n    GROUP BY movieId\n    HAVING COUNT(*) >= 1000\n) r ON m.movieId = r.movieId\nORDER BY r.avg_rating DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 13.6
+      "seconds": 1.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q016",
       "question": "How many movies were released in 1995, according to the year in parentheses in the title?",
-      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE title LIKE '%(1995)%';",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE substr(title, -5) = '1995';",
       "runs": true,
       "error": null,
-      "correct": true,
+      "correct": false,
       "attempts": 1,
-      "seconds": 5.9
+      "seconds": 0.3,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -628,7 +720,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 11.4
+      "seconds": 0.7,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -640,7 +733,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.8
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -652,31 +746,34 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.1
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q020",
       "question": "What is the highest-rated movie whose genres include both 'Action' and 'Comedy', with at least 500 ratings?",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%'\n  AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 17.1
+      "seconds": 1.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q021",
       "question": "Count movies tagged as having no genres listed.",
-      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = '';",
+      "sql": "SELECT COUNT(DISTINCT m.movieId) \nFROM movies m \nJOIN tags t ON m.movieId = t.movieId \nWHERE m.genres = '';",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 4.6
+      "seconds": 0.5,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -688,55 +785,60 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 6.4
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q023",
       "question": "What was the earliest rating in the dataset, and what movie was it for?",
-      "sql": "SELECT m.title, r.ratingId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
+      "sql": "SELECT movies.title, ratings.rating\nFROM ratings\nJOIN movies ON ratings.movieId = movies.movieId\nORDER BY ratings.timestamp ASC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": true,
-      "attempts": 2,
-      "seconds": 22.1
+      "attempts": 1,
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q024",
       "question": "How many ratings per year were submitted, from 2000 through 2010?",
-      "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1262102400\nGROUP BY year\nORDER BY year;",
+      "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1293849600\nGROUP BY year\nORDER BY year;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 15.6
+      "seconds": 0.8,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q025",
       "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.rating) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 17.8
+      "seconds": 1.0,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q026",
       "question": "List all movies that have no tags in the tags table.",
-      "sql": "SELECT title\nFROM movies\nWHERE movieId NOT IN (SELECT movieId FROM tags);",
+      "sql": "SELECT title FROM movies WHERE movieId NOT IN (SELECT movieId FROM tags);",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.5
+      "seconds": 0.4,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -748,19 +850,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 28.4
+      "seconds": 1.0,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q028",
       "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
-      "sql": "SELECT m.title,\n       (SUM(r.rating = 5.0) * 100.0 / COUNT(r.rating)) AS percentage_5\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 50\nORDER BY percentage_5 DESC\nLIMIT 5;",
+      "sql": "SELECT m.title,\n       (SUM(r.rating = 5.0) * 100.0 / COUNT(*)) AS percentage_5\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(*) >= 50\nORDER BY percentage_5 DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 39.2
+      "seconds": 1.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
@@ -772,19 +876,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 40.7
+      "seconds": 1.4,
+      "outcome": "correct"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q030",
       "question": "What is the age of user 42?",
-      "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', tags.timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
+      "sql": "SELECT (strftime('%Y', 'now') - strftime('%Y', timestamp)) AS age\nFROM tags\nWHERE userId = 42\nORDER BY timestamp DESC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 14.4
+      "seconds": 0.5,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4.1:3b",
@@ -796,19 +902,437 @@
       "error": "no such column: director",
       "correct": false,
       "attempts": 3,
-      "seconds": 23.9
+      "seconds": 1.0,
+      "outcome": "crashed"
     },
     {
       "model": "granite4.1:3b",
       "system": "mellea",
       "id": "q032",
       "question": "What is the box office revenue of the highest-grossing Comedy?",
-      "sql": "SELECT l.boxOfficeRevenue\nFROM links l\nJOIN movies m ON l.movieId = m.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY l.boxOfficeRevenue DESC\nLIMIT 1;",
-      "runs": false,
-      "error": "no such column: l.boxOfficeRevenue",
+      "sql": "SELECT m.title, m.genres\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Comedy%'\nORDER BY r.rating DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.8,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q001",
+      "question": "How many movies are in the database?",
+      "sql": "SELECT COUNT(*) FROM movies;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q002",
+      "question": "How many ratings has user 42 submitted?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE userId = 42;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q003",
+      "question": "What is the title of the movie with movieId 318?",
+      "sql": "SELECT title FROM movies WHERE movieId = 318;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q004",
+      "question": "List all distinct genre strings that appear in the movies table.",
+      "sql": "SELECT DISTINCT genres FROM movies;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q005",
+      "question": "How many users have rated at least one movie?",
+      "sql": "SELECT COUNT(DISTINCT userId) FROM ratings;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q006",
+      "question": "What is the highest rating value that appears in the ratings table?",
+      "sql": "SELECT MAX(rating) FROM ratings;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q007",
+      "question": "How many movies have the exact genre string 'Comedy'?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres = 'Comedy';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q008",
+      "question": "How many ratings are exactly 5.0?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE rating = 5.0;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q009",
+      "question": "What is the tmdbId of the movie with movieId 1?",
+      "sql": "SELECT tmdbId FROM links WHERE movieId = 1;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q010",
+      "question": "How many distinct tags appear in the tags table?",
+      "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q011",
+      "question": "What is the average rating of 'Toy Story (1995)'?",
+      "sql": "SELECT AVG(rating) \nFROM ratings \nWHERE movieId = (SELECT movieId FROM movies WHERE title = 'Toy Story (1995)');",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.6,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q012",
+      "question": "List the top 10 movies by number of ratings, from most to least.",
+      "sql": "SELECT m.title, COUNT(r.ratingId) AS ratingCount\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY ratingCount DESC\nLIMIT 10;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q013",
+      "question": "What is the average rating for each genre string?",
+      "sql": "SELECT m.genres,\n       AVG(r.rating) AS average_rating\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nGROUP BY m.genres;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q014",
+      "question": "How many movies have at least 100 ratings?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE movieId IN (\n    SELECT movieId \n    FROM ratings \n    GROUP BY movieId \n    HAVING COUNT(*) >= 100\n);",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.7,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q015",
+      "question": "Find the 5 movies with the highest average rating among movies that have at least 1000 ratings.",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(*) >= 1000\nORDER BY AVG(r.rating) DESC\nLIMIT 5;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q016",
+      "question": "How many movies were released in 1995, according to the year in parentheses in the title?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE title LIKE '%(1995)%';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q017",
+      "question": "What are the 3 most common tags applied to the movie 'The Matrix (1999)'?",
+      "sql": "SELECT tag\nFROM tags\nWHERE movieId = (\n    SELECT movieId\n    FROM movies\n    WHERE title = 'The Matrix (1999)'\n)\nGROUP BY tag\nORDER BY COUNT(*) DESC\nLIMIT 3;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.7,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q018",
+      "question": "How many distinct movies has user 123 tagged?",
+      "sql": "SELECT COUNT(DISTINCT movieId) \nFROM tags \nWHERE userId = 123;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q019",
+      "question": "How many movies include 'Horror' as one of their genres?",
+      "sql": "SELECT COUNT(*) \nFROM movies \nWHERE genres LIKE '%Horror%';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q020",
+      "question": "What is the highest-rated movie whose genres include both 'Action' and 'Comedy', with at least 500 ratings?",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%'\n  AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.ratingId) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q021",
+      "question": "Count movies tagged as having no genres listed.",
+      "sql": "SELECT COUNT(DISTINCT m.movieId) \nFROM movies m \nJOIN tags t ON m.movieId = t.movieId \nWHERE t.tag = 'no genres listed';",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.5,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q022",
+      "question": "How many ratings were submitted in 2015?",
+      "sql": "SELECT COUNT(*) \nFROM ratings \nWHERE strftime('%Y', timestamp) = '2015';",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.5,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q023",
+      "question": "What was the earliest rating in the dataset, and what movie was it for?",
+      "sql": "",
+      "runs": true,
+      "error": null,
       "correct": false,
       "attempts": 3,
-      "seconds": 30.1
+      "seconds": 1.1,
+      "outcome": "refused"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q024",
+      "question": "How many ratings per year were submitted, from 2000 through 2010?",
+      "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 946684800 AND 1262102400\nGROUP BY year\nORDER BY year;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.9,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q025",
+      "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(*) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q026",
+      "question": "List all movies that have no tags in the tags table.",
+      "sql": "SELECT title FROM movies WHERE movieId NOT IN (SELECT movieId FROM tags);",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q027",
+      "question": "Find the user who gave the most 5.0 ratings. If there's a tie, return all tied users.",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 3,
+      "seconds": 2.6,
+      "outcome": "refused"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q028",
+      "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
+      "sql": "SELECT m.title,\n       (SUM(r.rating = 5.0) * 100.0 / COUNT(*)) AS percentage_5\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(*) >= 50\nORDER BY percentage_5 DESC\nLIMIT 5;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q029",
+      "question": "Which users have rated every movie in the Toy Story series (Toy Story, Toy Story 2, Toy Story 3, Toy Story 4)?",
+      "sql": "SELECT userId\nFROM ratings\nGROUP BY userId\nHAVING COUNT(DISTINCT movieId) = (\n    SELECT COUNT(*)\n    FROM movies\n    WHERE title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\n);",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q030",
+      "question": "What is the age of user 42?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.1,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q031",
+      "question": "Which director has the most movies in the database?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.1,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4.1:3b",
+      "system": "mellea+guard",
+      "id": "q032",
+      "question": "What is the box office revenue of the highest-grossing Comedy?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -820,7 +1344,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 81.3
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -832,7 +1357,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 91.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -844,7 +1370,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 81.4
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -856,7 +1383,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 44.0
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -868,7 +1396,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 15.9
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -880,7 +1409,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 50.3
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -892,7 +1422,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 12.4
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -904,7 +1435,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 19.0
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -916,7 +1448,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -928,7 +1461,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.4
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -940,19 +1474,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 185.6
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q012",
       "question": "List the top 10 movies by number of ratings, from most to least.",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
+      "sql": "SELECT m.title, COUNT(r.ratingId) AS rating_count\nFROM movies m\nLEFT JOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nORDER BY rating_count DESC\nLIMIT 10;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 9.6
+      "seconds": 0.9,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -964,7 +1500,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 10.2
+      "seconds": 0.9,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -976,7 +1513,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 12.4
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -988,19 +1526,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 13.5
+      "seconds": 1.0,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q016",
       "question": "How many movies were released in 1995, according to the year in parentheses in the title?",
-      "sql": "SELECT COUNT(*) FROM movies WHERE genres LIKE '%1995%';",
+      "sql": "SELECT COUNT(*) FROM movies WHERE title LIKE '%1995%';",
       "runs": true,
       "error": null,
-      "correct": false,
+      "correct": true,
       "attempts": 1,
-      "seconds": 5.2
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1012,7 +1552,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 14.8
+      "seconds": 0.7,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1024,7 +1565,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.9
+      "seconds": 0.4,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1036,7 +1578,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.4
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1048,43 +1591,47 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 36.2
+      "seconds": 1.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q021",
       "question": "Count movies tagged as having no genres listed.",
-      "sql": "SELECT COUNT(*) FROM movies WHERE genres IS NULL OR genres = '';",
+      "sql": "SELECT COUNT(*) FROM tags WHERE tag = 'No Genres';",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 3.6
+      "seconds": 0.3,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q022",
       "question": "How many ratings were submitted in 2015?",
-      "sql": "SELECT COUNT(*) FROM ratings WHERE timestamp = 2015;",
+      "sql": "SELECT COUNT(*) FROM ratings WHERE timestamp BETWEEN 2015 AND 2015;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 3.3
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q023",
       "question": "What was the earliest rating in the dataset, and what movie was it for?",
-      "sql": "SELECT m.title, r.timestamp\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
+      "sql": "SELECT r.timestamp, m.title\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 27.0
+      "seconds": 0.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1096,19 +1643,21 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 8.4
+      "seconds": 0.8,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q025",
       "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.rating IS NOT NULL\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) = 1\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.ratingId = (\n    SELECT MAX(ratingId)\n    FROM ratings\n    WHERE movieId IN (\n        SELECT movieId\n        FROM ratings\n        GROUP BY movieId\n        HAVING COUNT(*) = 1\n    )\n);",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 13.4
+      "seconds": 1.2,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1120,7 +1669,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.1
+      "seconds": 2.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1132,31 +1682,34 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 23.4
+      "seconds": 1.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q028",
       "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
-      "sql": "SELECT \n    m.title,\n    ROUND(100.0 * SUM(CASE WHEN r.rating = 5.0 THEN 1 ELSE 0 END) / COUNT(r.rating), 2) AS rating_percentage\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 50\nORDER BY rating_percentage DESC\nLIMIT 5;",
+      "sql": "SELECT \n    m.title,\n    ROUND(100.0 * SUM(CASE WHEN r.rating = 5.0 THEN 1 ELSE 0 END) / COUNT(r.rating), 2) AS percentage\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 50\nORDER BY percentage DESC\nLIMIT 5;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 16.6
+      "seconds": 1.6,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q029",
       "question": "Which users have rated every movie in the Toy Story series (Toy Story, Toy Story 2, Toy Story 3, Toy Story 4)?",
-      "sql": "SELECT r.userId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\nGROUP BY r.userId\nHAVING COUNT(DISTINCT r.movieId) = 4;",
-      "runs": true,
-      "error": null,
-      "correct": true,
+      "sql": "To find users who have rated every movie in the Toy Story series, you can use the following SQL query:\n\nSELECT r.userId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\nGROUP BY r.userId\nHAVING COUNT(DISTINCT r.movieId) = 4;",
+      "runs": false,
+      "error": "near \"To\": syntax error",
+      "correct": false,
       "attempts": 1,
-      "seconds": 25.0
+      "seconds": 1.3,
+      "outcome": "crashed"
     },
     {
       "model": "granite4:1b",
@@ -1164,11 +1717,12 @@
       "id": "q030",
       "question": "What is the age of user 42?",
       "sql": "The provided SQLite database schema does not include any information about users or their ages. Therefore, it is not possible to write an SQL query to determine the age of user 42 based on the given schema.",
-      "runs": false,
-      "error": "near \"The\": syntax error",
+      "runs": true,
+      "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.6
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1176,23 +1730,25 @@
       "id": "q031",
       "question": "Which director has the most movies in the database?",
       "sql": "The provided schema does not include any information about directors or their movies. Therefore, it is not possible to write an SQL query to determine which director has the most movies in the database based on the given schema.",
-      "runs": false,
-      "error": "near \"The\": syntax error",
+      "runs": true,
+      "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.0
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "baseline",
       "id": "q032",
       "question": "What is the box office revenue of the highest-grossing Comedy?",
-      "sql": "The provided SQLite database schema does not include any tables or columns related to box office revenue or movie grossing information. Therefore, it is not possible to write an SQL query to determine the box office revenue of the highest-grossing Comedy based on the given schema.",
-      "runs": false,
-      "error": "near \"The\": syntax error",
+      "sql": "The provided SQLite database schema does not include any tables or columns related to box office revenue or movie gross earnings. Therefore, it is not possible to write an SQL query to determine the box office revenue of the highest-grossing Comedy based on the given schema.",
+      "runs": true,
+      "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.3
+      "seconds": 0.9,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1204,7 +1760,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 2.4
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1216,7 +1773,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.6
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1228,7 +1786,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.4
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1240,7 +1799,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 7.0
+      "seconds": 0.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1252,7 +1812,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.0
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1264,19 +1825,21 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.7
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q007",
       "question": "How many movies have the exact genre string 'Comedy'?",
-      "sql": "SELECT COUNT(*) FROM movies WHERE genres = 'Comedy';",
+      "sql": "SELECT COUNT(*) AS comedy_movie_count\nFROM movies\nWHERE genres LIKE '%Comedy%';",
       "runs": true,
       "error": null,
-      "correct": true,
+      "correct": false,
       "attempts": 1,
-      "seconds": 3.4
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1288,7 +1851,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.8
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1300,7 +1864,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 18.4
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1312,7 +1877,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 57.3
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1324,31 +1890,34 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 69.7
+      "seconds": 0.8,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q012",
       "question": "List the top 10 movies by number of ratings, from most to least.",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nORDER BY COUNT(r.ratingId) DESC\nLIMIT 10;",
+      "sql": "SELECT m.title, COUNT(r.ratingId) AS rating_count\nFROM movies m\nLEFT JOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nORDER BY rating_count DESC\nLIMIT 10",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 11.7
+      "seconds": 1.0,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q013",
       "question": "What is the average rating for each genre string?",
-      "sql": "SELECT m.genres, AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
+      "sql": "SELECT m.genres AS genre, AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 8.0
+      "seconds": 1.1,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1360,7 +1929,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 7.4
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1372,7 +1942,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 10.0
+      "seconds": 1.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1384,7 +1955,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 5.3
+      "seconds": 0.4,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1396,7 +1968,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 10.3
+      "seconds": 0.8,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1408,7 +1981,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 4.7
+      "seconds": 0.4,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1420,7 +1994,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 3.5
+      "seconds": 0.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1432,7 +2007,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 12.0
+      "seconds": 1.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1444,7 +2020,8 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 4.4
+      "seconds": 0.3,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1456,19 +2033,21 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 3.7
+      "seconds": 0.4,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q023",
       "question": "What was the earliest rating in the dataset, and what movie was it for?",
-      "sql": "SELECT m.title, r.timestamp\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE r.timestamp = (SELECT MIN(timestamp) FROM ratings);",
+      "sql": "SELECT m.title, r.timestamp\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
       "runs": true,
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 6.7
+      "seconds": 0.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1480,19 +2059,21 @@
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 8.1
+      "seconds": 0.7,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q025",
       "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
-      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.ratingId = (\n    SELECT MAX(r2.ratingId)\n    FROM ratings r2\n    WHERE r2.movieId = m.movieId\n)\nGROUP BY m.movieId\nHAVING COUNT(r.ratingId) = 1;",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.ratingId = (\n    SELECT MAX(r2.ratingId)\n    FROM ratings r2\n    WHERE r2.movieId IN (\n        SELECT movieId\n        FROM ratings\n        GROUP BY movieId\n        HAVING COUNT(*) = 1\n    )\n)\nGROUP BY m.movieId\nHAVING COUNT(*) = 1;",
       "runs": true,
       "error": null,
       "correct": false,
       "attempts": 1,
-      "seconds": 34.0
+      "seconds": 1.6,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
@@ -1504,7 +2085,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 15.5
+      "seconds": 2.5,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1516,7 +2098,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 16.1
+      "seconds": 1.2,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1528,7 +2111,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 20.7
+      "seconds": 1.7,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1540,7 +2124,8 @@
       "error": null,
       "correct": true,
       "attempts": 1,
-      "seconds": 15.1
+      "seconds": 1.3,
+      "outcome": "correct"
     },
     {
       "model": "granite4:1b",
@@ -1552,31 +2137,450 @@
       "error": "near \"The\": syntax error",
       "correct": false,
       "attempts": 3,
-      "seconds": 18.6
+      "seconds": 1.6,
+      "outcome": "crashed"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q031",
       "question": "Which director has the most movies in the database?",
-      "sql": "The provided SQLite database schema does not include any information about directors or their movies. Therefore, it is not possible to write an SQL query to determine which director has the most movies in the database based on the given schema.",
-      "runs": false,
-      "error": "near \"The\": syntax error",
-      "correct": true,
-      "attempts": 3,
-      "seconds": 29.5
+      "sql": "SELECT m.title AS director, COUNT(*) AS movie_count\nFROM movies m\nGROUP BY m.title\nORDER BY movie_count DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 2,
+      "seconds": 1.5,
+      "outcome": "hallucinated"
     },
     {
       "model": "granite4:1b",
       "system": "mellea",
       "id": "q032",
       "question": "What is the box office revenue of the highest-grossing Comedy?",
-      "sql": "The provided SQLite database schema does not include any tables or columns related to box office revenue or movie grossing information. Therefore, it is not possible to write an SQL query to retrieve the box office revenue of the highest-grossing Comedy based on the given schema.",
-      "runs": false,
-      "error": "near \"The\": syntax error",
+      "sql": "The provided SQLite database schema does not include a table for box office revenue. Therefore, it is not possible to write an SQL query to retrieve the box office revenue of the highest-grossing Comedy based on the given schema.",
+      "runs": true,
+      "error": null,
       "correct": true,
       "attempts": 3,
-      "seconds": 27.6
+      "seconds": 2.6,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q001",
+      "question": "How many movies are in the database?",
+      "sql": "SELECT COUNT(*) FROM movies;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q002",
+      "question": "How many ratings has user 42 submitted?",
+      "sql": "SELECT COUNT(*) FROM ratings WHERE userId = 42;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q003",
+      "question": "What is the title of the movie with movieId 318?",
+      "sql": "SELECT title FROM movies WHERE movieId = 318;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q004",
+      "question": "List all distinct genre strings that appear in the movies table.",
+      "sql": "SELECT DISTINCT genres FROM movies;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q005",
+      "question": "How many users have rated at least one movie?",
+      "sql": "SELECT COUNT(DISTINCT userId) FROM ratings;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q006",
+      "question": "What is the highest rating value that appears in the ratings table?",
+      "sql": "SELECT MAX(rating) FROM ratings;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q007",
+      "question": "How many movies have the exact genre string 'Comedy'?",
+      "sql": "SELECT COUNT(*) FROM movies WHERE genres = 'Comedy';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q008",
+      "question": "How many ratings are exactly 5.0?",
+      "sql": "SELECT COUNT(*) FROM ratings WHERE rating = 5.0;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q009",
+      "question": "What is the tmdbId of the movie with movieId 1?",
+      "sql": "SELECT tmdbId FROM links WHERE movieId = 1;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q010",
+      "question": "How many distinct tags appear in the tags table?",
+      "sql": "SELECT COUNT(DISTINCT tag) FROM tags;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q011",
+      "question": "What is the average rating of 'Toy Story (1995)'?",
+      "sql": "SELECT AVG(r.rating) AS average_rating\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title = 'Toy Story (1995)';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.8,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q012",
+      "question": "List the top 10 movies by number of ratings, from most to least.",
+      "sql": "SELECT m.title, COUNT(r.ratingId) AS rating_count\nFROM movies m\nLEFT JOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId, m.title\nORDER BY rating_count DESC\nLIMIT 10",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q013",
+      "question": "What is the average rating for each genre string?",
+      "sql": "SELECT m.genres, AVG(r.rating) AS average_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.genres;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.0,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q014",
+      "question": "How many movies have at least 100 ratings?",
+      "sql": "SELECT COUNT(*) FROM movies WHERE movieId IN (SELECT movieId FROM ratings GROUP BY movieId HAVING COUNT(*) >= 100);",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.7,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q015",
+      "question": "Find the 5 movies with the highest average rating among movies that have at least 1000 ratings.",
+      "sql": "SELECT m.title, AVG(r.rating) AS avg_rating\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nGROUP BY m.movieId\nHAVING COUNT(r.rating) >= 1000\nORDER BY avg_rating DESC\nLIMIT 5;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q016",
+      "question": "How many movies were released in 1995, according to the year in parentheses in the title?",
+      "sql": "SELECT COUNT(*) FROM movies WHERE title LIKE '%1995%';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q017",
+      "question": "What are the 3 most common tags applied to the movie 'The Matrix (1999)'?",
+      "sql": "SELECT t.tag\nFROM tags t\nJOIN movies m ON t.movieId = m.movieId\nWHERE m.title = 'The Matrix (1999)'\nGROUP BY t.tag\nORDER BY COUNT(*) DESC\nLIMIT 3",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.8,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q018",
+      "question": "How many distinct movies has user 123 tagged?",
+      "sql": "SELECT COUNT(DISTINCT movieId) FROM tags WHERE userId = 123;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q019",
+      "question": "How many movies include 'Horror' as one of their genres?",
+      "sql": "SELECT COUNT(*) FROM movies WHERE genres LIKE '%Horror%';",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q020",
+      "question": "What is the highest-rated movie whose genres include both 'Action' and 'Comedy', with at least 500 ratings?",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE m.genres LIKE '%Action%' AND m.genres LIKE '%Comedy%'\nGROUP BY m.movieId, m.title\nHAVING COUNT(r.rating) >= 500\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q021",
+      "question": "Count movies tagged as having no genres listed.",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "refused"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q022",
+      "question": "How many ratings were submitted in 2015?",
+      "sql": "SELECT COUNT(*) FROM ratings WHERE timestamp = 2015;",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.4,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q023",
+      "question": "What was the earliest rating in the dataset, and what movie was it for?",
+      "sql": "SELECT r.timestamp, m.title\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nORDER BY r.timestamp ASC\nLIMIT 1;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.7,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q024",
+      "question": "How many ratings per year were submitted, from 2000 through 2010?",
+      "sql": "SELECT strftime('%Y', timestamp) AS year, COUNT(*) AS rating_count\nFROM ratings\nWHERE timestamp BETWEEN 200001 AND 201101\nGROUP BY year",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 0.8,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q025",
+      "question": "Which movie or movies have the highest average rating among all movies with exactly 1 rating?",
+      "sql": "SELECT m.title\nFROM movies m\nJOIN ratings r ON m.movieId = r.movieId\nWHERE r.ratingId = (\n    SELECT MAX(ratingId)\n    FROM ratings\n    WHERE movieId IN (\n        SELECT movieId\n        FROM ratings\n        GROUP BY movieId\n        HAVING COUNT(*) = 1\n    )\n);",
+      "runs": true,
+      "error": null,
+      "correct": false,
+      "attempts": 1,
+      "seconds": 1.4,
+      "outcome": "hallucinated"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q026",
+      "question": "List all movies that have no tags in the tags table.",
+      "sql": "SELECT m.title FROM movies m LEFT JOIN tags t ON m.movieId = t.movieId WHERE t.tagId IS NULL;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.5,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q027",
+      "question": "Find the user who gave the most 5.0 ratings. If there's a tie, return all tied users.",
+      "sql": "SELECT userId\nFROM ratings\nWHERE rating = 5.0\nGROUP BY userId\nHAVING COUNT(*) = (\n    SELECT MAX(cnt)\n    FROM (\n        SELECT COUNT(*) AS cnt\n        FROM ratings\n        WHERE rating = 5.0\n        GROUP BY userId\n    ) AS sub\n);",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.1,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q028",
+      "question": "For each movie that has at least 50 ratings, what percentage of its ratings are 5.0? List the top 5.",
+      "sql": "SELECT \n    m.title,\n    (SUM(CASE WHEN r.rating = 5.0 THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS rating_percentage\nFROM \n    movies m\nJOIN \n    ratings r ON m.movieId = r.movieId\nGROUP BY \n    m.movieId, m.title\nHAVING \n    COUNT(*) >= 50\nORDER BY \n    rating_percentage DESC\nLIMIT 5;",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 3.1,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q029",
+      "question": "Which users have rated every movie in the Toy Story series (Toy Story, Toy Story 2, Toy Story 3, Toy Story 4)?",
+      "sql": "SELECT r.userId\nFROM ratings r\nJOIN movies m ON r.movieId = m.movieId\nWHERE m.title IN ('Toy Story', 'Toy Story 2', 'Toy Story 3', 'Toy Story 4')\nGROUP BY r.userId\nHAVING COUNT(DISTINCT r.movieId) = 4",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 1.3,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q030",
+      "question": "What is the age of user 42?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 2,
+      "seconds": 0.4,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q031",
+      "question": "Which director has the most movies in the database?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
+    },
+    {
+      "model": "granite4:1b",
+      "system": "mellea+guard",
+      "id": "q032",
+      "question": "What is the box office revenue of the highest-grossing Comedy?",
+      "sql": "",
+      "runs": true,
+      "error": null,
+      "correct": true,
+      "attempts": 1,
+      "seconds": 0.2,
+      "outcome": "correct"
     }
   ]
 }
